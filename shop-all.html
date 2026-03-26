@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shya beauty</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+<style>
+/* =========================================
+   1. GENERAL RESET & PROMO BAR
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+.promo-bar {
+    background-color: #000;
+    color: #fff;
+    text-align: center;
+    padding: 8px 0;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+}
+
+/* =========================================
+   2. NAVBAR STYLES
+   ========================================= */
+.navbar {
+    background-color: #fff;
+    border-bottom: 1px solid #e5e5e5;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.nav-logo a {
+    font-size: 28px;
+    font-weight: 900;
+    text-decoration: none;
+    color: #000;
+    letter-spacing: -1px;
+}
+
+.nav-left, .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex: 1;
+}
+
+.nav-right {
+    justify-content: flex-end;
+}
+
+.nav-left {
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.nav-left i, .nav-right i {
+    font-size: 22px;
+    color: #000;
+    cursor: pointer;
+}
+
+#mobile-menu-btn {
+    display: none; /* Hidden on Desktop */
+    font-size: 28px;
+}
+
+.nav-right a {
+    text-decoration: none;
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    color: #000;
+}
+
+.cart-icon {
+    position: relative;
+}
+
+.cart-icon span {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    background: #000;
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 50%;
+}
+
+.nav-menu {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding-bottom: 15px;
+    gap: 30px;
+}
+
+.nav-menu li a {
+    text-decoration: none;
+    color: #000;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+.nav-menu li a:hover {
+    color: #666;
+}
+
+.sale-link a {
+    color: #d80000 !important;
+}
+
+.nav-menu li a::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 2px;
+    background: #000;
+    transition: width .3s;
+}
+
+.nav-menu li a:hover::after {
+    width: 100%;
+}
+/* =========================================
+   3. SEARCH OVERLAY (FIXED)
+   ========================================= */
+.search-overlay {
+    position: fixed;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: auto; /* முழு ஸ்கிரீனை மறைக்காமல் இருக்க */
+    min-height: 150px;
+    max-height: 70vh; /* தேவைப்பட்டால் மட்டும் scroll ஆகும் */
+    overflow-y: auto;
+    background: white;
+    z-index: 2000;
+    transition: 0.4s ease-in-out;
+    padding: 40px 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* கீழே ஒரு நிழல் வரும் */
+}
+
+.search-overlay.active {
+    top: 0;
+}
+
+.search-content {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid #000;
+}
+
+.search-content input {
+    width: 100%;
+    border: none;
+    padding: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    outline: none;
+    text-transform: uppercase;
+}
+
+#close-search {
+    font-size: 35px;
+    cursor: pointer;
+}
+
+.search-results {
+    max-width: 800px;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.product-item {
+    text-align: center;
+    padding: 15px;
+    border: 1px solid #eee;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 13px;
+    background: #fafafa;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.product-item:hover {
+    border-color: #000;
+}
+
+/* =========================================
+   4. LOGIN / SIGNUP MODAL
+   ========================================= */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 3000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-container {
+    background: white;
+    width: 700px;
+    position: relative;
+    display: flex;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.modal-body { display: flex; width: 100%; }
+.modal-form { flex: 1; padding: 40px; }
+.modal-image {
+    flex: 1;
+    background: #f0f7ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.close-modal {
+    position: absolute;
+    right: 15px; top: 10px;
+    font-size: 24px; cursor: pointer;
+    z-index: 10;
+}
+
+.modal-logo { font-size: 24px; font-weight: bold; margin-bottom: 20px; color: #5e46c2; }
+.tab-buttons { display: flex; border: 1px solid #5e46c2; margin-bottom: 20px; }
+.tab-btn { flex: 1; padding: 10px; border: none; cursor: pointer; background: white; color: #5e46c2; }
+.tab-btn.active { background: #5e46c2; color: white; }
+
+.modal-form input {
+    width: 100%; padding: 12px; margin: 10px 0;
+    border: none; border-bottom: 1px solid #ddd; outline: none;
+}
+
+.login-btn {
+    width: 100%; padding: 12px; background: none;
+    border: 1px solid #5e46c2; color: #5e46c2;
+    font-weight: bold; cursor: pointer; margin-top: 20px;
+}
+.login-btn:hover { background: #5e46c2; color: white; }
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 15px 0;
+    font-size: 14px;
+    color: #333;
+}
+.remember-me input { width: auto; margin: 0; }
+
+/* =========================================
+   5. LEFT SIDEBAR (USER / PROFILE / FAVORITES)
+   ========================================= */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 2000;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0; left: -350px;
+    width: 350px;
+    height: 100%;
+    background: #fff;
+    z-index: 2001;
+    transition: left 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+.sidebar.active { left: 0; }
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.close-sidebar { font-size: 24px; cursor: pointer; }
+
+.sidebar-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.sidebar-nav {
+    display: flex;
+    border-top: 1px solid #eee;
+}
+
+.sidebar-nav-btn {
+    flex: 1;
+    padding: 15px 0;
+    border: none;
+    background: #fff;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+    color: #666;
+    border-bottom: 2px solid transparent;
+}
+.sidebar-nav-btn.active { color: #000; border-bottom: 2px solid #000; }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.section-title {
+    font-size: 11px;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+}
+
+.product-grid { display: flex; gap: 10px; margin-bottom: 30px; }
+.product-card { width: 80px; height: 100px; background: #c3d1cd; position: relative; }
+.product-card img { width: 100%; height: 100%; object-fit: cover; }
+
+.empty-box {
+    border: 1px solid #eee;
+    padding: 30px;
+    text-align: center;
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.profile-input {
+    width: 100%; padding: 12px; border: 1px solid #eee; border-radius: 4px; margin-bottom: 15px; font-size: 13px; outline: none;
+}
+
+.profile-sub-view { display: none; }
+.back-header { font-size: 12px; font-weight: bold; cursor: pointer; margin-bottom: 20px; display: flex; align-items: center; gap: 5px; text-transform: uppercase; }
+.form-row { display: flex; gap: 10px; }
+.form-row .profile-input { flex: 1; }
+.checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 12px; margin-bottom: 20px; }
+.saved-address-card { border: 1px solid #eee; padding: 15px; font-size: 13px; line-height: 1.6; margin-bottom: 15px; color: #333; }
+.clickable-trigger { cursor: pointer; }
+.clickable-trigger:hover { color: #5e46c2; }
+
+.sidebar-logout-btn {
+    width: 100%; padding: 15px; background: transparent; border: 1px solid #000; font-weight: bold; cursor: pointer; margin-top: 20px; transition: all 0.3s ease;
+}
+.sidebar-logout-btn:hover { background: #000; color: #fff; }
+
+/* =========================================
+   6. RIGHT SIDEBAR (CART DRAWER)
+   ========================================= */
+.cart-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 2000;
+}
+
+.cart-sidebar {
+    position: fixed;
+    top: 0; right: -420px;
+    width: 400px;
+    height: 100%;
+    background: #fff;
+    z-index: 2001;
+    transition: right 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+.cart-sidebar.active { right: 0; }
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.close-cart { font-size: 24px; cursor: pointer; }
+.cart-content { flex: 1; overflow-y: auto; }
+.cart-empty-msg { text-align: center; padding: 30px 20px; font-size: 13px; color: #333; line-height: 1.5; }
+
+.cart-categories { padding: 0 20px 20px; display: flex; flex-direction: column; gap: 10px; }
+.cart-cat-btn { width: 100%; padding: 15px; background: #f4f4f4; border: none; font-weight: bold; font-size: 13px; cursor: pointer; transition: background 0.3s; }
+.cart-cat-btn:hover { background: #e0e0e0; }
+
+.handpicked-section { padding: 20px; border-top: 1px solid #eee; }
+.handpicked-title { font-size: 12px; font-weight: bold; display: flex; justify-content: space-between; margin-bottom: 15px; }
+.handpicked-items { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 10px; }
+.handpicked-item { min-width: 160px; background: #f4f4f4; padding: 15px; }
+.handpicked-item img { width: 100%; height: 120px; object-fit: cover; mix-blend-mode: multiply; margin-bottom: 10px; }
+.handpicked-item-title { font-size: 13px; font-weight: bold; margin-bottom: 5px; line-height: 1.3; }
+.handpicked-item-price { font-size: 12px; font-weight: bold; margin-bottom: 15px; }
+
+.cart-footer-donation { background: #000; color: #fff; padding: 20px; font-size: 10px; }
+.donation-header { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: bold; margin-bottom: 15px; }
+.clf-logo { background: #fff; color: #000; padding: 4px 6px; font-size: 12px; font-family: serif; }
+.donation-controls { display: flex; gap: 10px; margin-bottom: 15px; }
+.donation-select { flex: 1; padding: 10px; background: transparent; color: #fff; border: 1px solid #fff; outline: none; }
+.donation-select option { color: #000; }
+.donation-btn { padding: 10px 25px; background: #fff; color: #000; border: none; font-weight: bold; cursor: pointer; }
+.donation-text { color: #ccc; line-height: 1.5; }
+
+/* =========================================
+   CART FILLED STATE STYLES
+   ========================================= */
+.cart-promo-banner { background: #f4f4f4; padding: 15px; font-size: 12px; margin-bottom: 10px; text-align: center; }
+.cart-gift-banner { background: #000; color: #fff; padding: 15px; font-size: 12px; display: flex; align-items: center; gap: 10px; margin-bottom: 20px;}
+.cart-gift-banner img { width: 40px; height: 30px; object-fit: cover; }
+.cart-items-list { display: flex; flex-direction: column; gap: 20px; }
+.cart-item { display: flex; gap: 15px; padding: 0 20px; }
+.cart-item img { width: 80px; height: 100px; object-fit: cover; background: #c3d1cd; }
+.cart-item-details { flex: 1; display: flex; flex-direction: column; justify-content: space-between;}
+.cart-item-title { font-size: 13px; font-weight: bold; line-height: 1.3;}
+.cart-item-price { font-size: 12px; font-weight: bold; margin-top: 5px; }
+.cart-item-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 10px;}
+.qty-controls { border: 1px solid #ccc; display: flex; width: 80px; height: 30px;}
+.qty-btn { flex: 1; background: none; border: none; cursor: pointer; font-size: 16px;}
+.qty-val { flex: 1; text-align: center; font-size: 12px; line-height: 30px;}
+.remove-btn { font-size: 12px; text-decoration: underline; color: #666; cursor: pointer; background: none; border: none;}
+.cart-totals { padding: 20px; border-top: 1px solid #eee; margin-top: 20px;}
+.estimated-total { display: flex; justify-content: space-between; font-weight: bold; font-size: 14px; margin-bottom: 10px;}
+.taxes-msg { font-size: 10px; color: #666; margin-bottom: 15px; text-align: center;}
+.checkout-btn { width: 100%; padding: 15px; background: #000; color: #fff; font-weight: bold; border: none; cursor: pointer; transition: 0.3s;}
+.checkout-btn:hover { background: #333; }
+
+/* =========================================
+   7. SHOP ALL PAGE STYLES (fb-shop)
+   ========================================= */
+.fb-shop-wrapper {
+    max-width: 1440px;
+    margin: 40px auto;
+    padding: 0 40px;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+.fb-shop-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.fb-shop-header h1 {
+    font-size: 40px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.fb-shop-header p {
+    font-size: 12px;
+    color: #666;
+    margin-top: 10px;
+}
+
+.fb-shop-layout {
+    display: flex;
+    gap: 40px;
+}
+
+/* Sidebar */
+.fb-shop-sidebar {
+    width: 220px;
+    flex-shrink: 0;
+}
+
+.fb-shop-filter-group {
+    margin-bottom: 30px;
+}
+
+.fb-shop-filter-title {
+    font-size: 13px;
+    font-weight: bold;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.fb-shop-filter-list {
+    list-style: none;
+    padding: 0;
+}
+
+.fb-shop-filter-list li {
+    font-size: 12px;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.fb-shop-sort-select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    font-size: 12px;
+}
+
+/* Product Grid */
+.fb-shop-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    flex: 1;
+}
+
+.fb-shop-card {
+    cursor: pointer;
+    position: relative;
+}
+
+/* Media & Hover Effects */
+.fb-shop-media {
+    position: relative;
+    overflow: hidden;
+    background: #f9f9f9;
+}
+
+.fb-shop-media img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: opacity 0.4s ease-in-out;
+}
+
+.fb-shop-img-secondary {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+}
+
+.fb-shop-card:hover .fb-shop-img-secondary {
+    opacity: 1;
+}
+
+.fb-shop-card:hover .fb-shop-img-primary {
+    opacity: 0;
+}
+
+/* Update these two classes in your CSS */
+.fb-shop-media {
+    position: relative;
+    overflow: hidden;
+    background: #f9f9f9;
+    aspect-ratio: 4 / 5; /* Forces a nice tall rectangle for products */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.fb-shop-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Prevents the image from stretching ugly */
+    position: absolute; /* Ensures hover images stack correctly */
+    top: 0;
+    left: 0;
+    transition: opacity 0.4s ease-in-out;
+}
+
+/* Slide-up Quick Shop Button */
+.fb-shop-quick-btn {
+    position: absolute;
+    bottom: -60px;
+    left: 0;
+    width: 100%;
+    padding: 15px;
+    background: #000;
+    color: #fff;
+    border: none;
+    font-weight: bold;
+    font-size: 13px;
+    transition: bottom 0.3s ease;
+}
+
+.fb-shop-card:hover .fb-shop-quick-btn {
+    bottom: 0;
+}
+
+/* Badges & Details */
+.fb-shop-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #fff;
+    padding: 4px 8px;
+    font-size: 10px;
+    font-weight: bold;
+    z-index: 2;
+}
+
+.fb-shop-details {
+    padding: 15px 0;
+    text-align: center;
+}
+
+.fb-shop-shades {
+    font-size: 10px;
+    color: #888;
+}
+
+.fb-shop-name {
+    font-size: 14px;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+.fb-shop-price {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.fb-shop-card {
+    cursor: pointer;
+    position: relative;
+    border: 1px solid #e5e5e5; /* Border color (light grey) */
+    border-radius: 12px; /* Rounded corners */
+    overflow: hidden; /* Keeps images inside the rounded corners */
+    transition: box-shadow 0.3s ease; /* Smooth transition for hover */
+    background: #fff; /* White background for the card */
+}
+
+/* Optional: Card mela mouse vekkumpothu oru chinna shadow effect varum */
+.fb-shop-card:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); 
+}
+
+/* =========================================
+   WISHLIST HEART BUTTON
+   ========================================= */
+.fb-shop-wishlist-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    color: #000;
+    cursor: pointer;
+    opacity: 0; /* Hidden by default */
+    transform: translateY(-5px);
+    transition: all 0.3s ease;
+    z-index: 10;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+/* Hover pannumbothu heart veliya varanum */
+.fb-shop-card:hover .fb-shop-wishlist-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.fb-shop-wishlist-btn:hover {
+    background: #f4f4f4;
+}
+
+
+/* =========================================
+   7. FULL FOOTER STYLES 
+   ========================================= */
+.site-footer {
+    background-color: #000;
+    color: #fff;
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.footer-top {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    align-items: stretch;
+}
+
+.footer-newsletter {
+    background-color: #1a1a1a;
+    width: 32%;
+    flex-shrink: 0;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+}
+.footer-newsletter h3 { font-size: 14px; margin-bottom: 10px; letter-spacing: 1px; text-transform: uppercase; }
+.footer-newsletter p.sub-text { font-size: 12px; margin-bottom: 25px; color: #ccc; }
+.terms-text { font-size: 9px; line-height: 1.4; color: #888; margin-top: 10px; margin-bottom: auto; }
+.terms-text u { cursor: pointer; color: #aaa; }
+.footer-logo { font-size: 22px; font-weight: 900; letter-spacing: 5px; margin-top: 40px; text-transform: uppercase; }
+
+.footer-links-area {
+    width: 68%;
+    padding: 40px;
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.footer-col { flex: 1; }
+.footer-col h4 { font-size: 13px; margin-bottom: 20px; letter-spacing: 1px; text-transform: uppercase; }
+.footer-col p.small-text { font-size: 11px; color: #ccc; margin-bottom: 15px; line-height: 1.6; }
+.footer-col ul { list-style: none; padding: 0; }
+.footer-col ul li { margin-bottom: 12px; }
+.footer-col ul li a { color: #ccc; text-decoration: none; font-size: 11px; transition: color 0.3s; }
+.footer-col ul li a:hover { color: #fff; text-decoration: underline; }
+
+.footer-image-col {
+    flex: 1.2;
+    max-height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+.footer-image-col img {
+    width: 100%;
+    height: 100%;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    background-color: #f4f4f4;
+}
+
+.footer-bottom { padding: 20px 40px; border-top: 1px solid #222; }
+.social-icons { margin-bottom: 20px; display: flex; gap: 20px; }
+.social-icons i { font-size: 20px; cursor: pointer; transition: color 0.3s; }
+.social-icons i:hover { color: #888; }
+.legal-links { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; font-size: 10px; color: #aaa; }
+.legal-links a { color: #aaa; text-decoration: none; }
+.legal-links a:hover { text-decoration: underline; color: #fff; }
+.country-select { display: flex; align-items: center; gap: 8px; cursor: pointer; color: #fff; font-size: 11px; }
+
+/* =========================================
+   9. RESPONSIVE DESIGN (Media Queries)
+   ========================================= */
+@media (max-width: 1024px) {
+    .fb-shop-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 900px) {
+    .footer-top { flex-wrap: wrap; }
+    .footer-newsletter, .footer-links-area { width: 100%; }
+    .footer-links-area { flex-direction: column; padding: 40px 20px; }
+    .footer-newsletter { padding: 40px 20px; }
+}
+
+@media (max-width: 768px) {
+    .desktop-only { display: none; }
+    .nav-container { padding: 15px 20px; }
+    .nav-logo a { font-size: 20px; }
+    
+    #mobile-menu-btn { display: block; }
+    .nav-left { gap: 15px; }
+    
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 0;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        z-index: 999;
+    }
+    
+    .nav-menu.active { display: flex; }
+    .nav-menu li { border-bottom: 1px solid #eee; width: 100%; }
+    .nav-menu li a { display: block; padding: 15px 20px; text-align: left; }
+    .nav-menu li a::after { display: none; }
+    
+    .sidebar { width: 100%; left: -100%; }
+    .cart-sidebar { width: 100%; right: -100%; }
+    
+    .modal-container { width: 90%; flex-direction: column; }
+    .modal-image { display: none; }
+    
+    .fb-shop-layout { flex-direction: column; }
+    .fb-shop-sidebar { width: 100%; }
+    .fb-shop-wrapper { padding: 0 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="promo-bar">
+    FREE SHIPPING ON ORDERS OVER $35+
+</div>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-left">
+            <i class='bx bx-menu' id="mobile-menu-btn"></i>
+            <i class='bx bx-search' id="search-trigger"></i>
+            <span class="desktop-only">SEARCH</span>
+        </div>
+
+        <div class="nav-logo">
+            <a href="index.html">SHYA BEAUTY</a>
+        </div>
+
+        <div class="nav-right">
+            <a href="#" class="user-menu" id="user-trigger">
+                <i class='bx bx-user' id="header-user-icon"></i>
+                <span id="user-display" style="display:none; font-size: 12px; font-weight: bold; letter-spacing: 1px;"></span>
+            </a>
+            <a href="#" id="favorites-trigger"><i class='bx bx-heart'></i></a>
+            <a href="#" class="cart-icon" id="cart-trigger"><i class='bx bx-shopping-bag'></i><span>0</span></a>
+        </div>
+    </div>
+
+    <ul class="nav-menu">
+        <li><a href="shop-all.html">SHOP ALL</a></li>
+        <li><a href="new-best.html">NEW & BESTSELLERS</a></li>
+        <li><a href="makeup.html">MAKEUP</a></li>
+        <li><a href="skincare.html">SKINCARE</a></li>
+        <li><a href="fragrance.html">FRAGRANCE</a></li>
+        <li class="sale-link"><a href="sale.html">SALE</a></li>
+    </ul>
+</nav>
+</nav>
+
+<div id="search-overlay" class="search-overlay">
+    <div class="search-content">
+        <input type="text" id="search-input" placeholder="SEARCH SHYA BEAUTY..." onkeyup="filterProducts()">
+        <i class='bx bx-x' id="close-search"></i>
+    </div>
+    <div id="search-results" class="search-results"></div>
+</div>
+
+<div id="login-modal" class="modal-overlay">
+    <div class="modal-container">
+        <span class="close-modal">&times;</span>
+        <div class="modal-body">
+            <div class="modal-form">
+                <div class="modal-logo">SHYA</div>
+                <div class="tab-buttons">
+                    <button class="tab-btn active" id="tab-login">Log In</button>
+                    <button class="tab-btn" id="tab-signup">Sign Up</button>
+                </div>
+                
+                <div id="form-login">
+                    <input type="text" id="username" placeholder="Username or Email Address *">
+                    <input type="password" id="password" placeholder="Password *">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Remember me</label>
+                    </div>
+                    <button id="login-submit" class="login-btn">LOG IN</button>
+                    <a href="#" class="forgot-pass" style="display:block; margin-top:10px; font-size: 12px; color: #666; text-decoration: none;">Lost Your Password?</a>
+                </div>
+
+                <div id="form-signup" style="display: none;">
+                    <input type="text" id="reg-username" placeholder="Username *">
+                    <input type="email" id="reg-email" placeholder="Email Address *">
+                    <input type="password" id="reg-password" placeholder="Password *">
+                    <button id="signup-submit" class="login-btn">SIGN UP</button>
+                </div>
+            </div>
+            
+            <div class="modal-image">
+                <img src="images/login image.jpg" alt="Beauty Illustration">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+<div class="sidebar" id="user-sidebar">
+    <div class="sidebar-header">
+        <span>Welcome</span>
+        <i class='bx bx-x close-sidebar' id="close-sidebar"></i>
+    </div>
+    
+    <div class="sidebar-content">
+        <div class="tab-content active" id="content-for-you">
+            <div class="section-title">Manage Existing Subscription <i class='bx bx-chevron-right'></i></div>
+            <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0 25px 0;">
+            
+            <div class="section-title">RECENTLY VIEWED</div>
+            <div class="product-grid">
+                <div class="product-card" style="background: #a9c6bf;"><img src="images/foryou1.webp" alt=""></div>
+                <div class="product-card" style="background: #cfcccc;"><img src="images/Trace'd Out Longwear Pencil Lip Liner.webp" alt=""></div>
+            </div>
+
+            <div class="section-title">SAVED FROM CART <i class='bx bx-right-arrow-alt'></i></div>
+            <div class="empty-box">No saved cart items</div>
+
+            <div class="section-title">FAVORITES <i class='bx bx-right-arrow-alt'></i></div>
+            <div class="empty-box">No favorited products</div>
+        </div>
+
+        <div class="tab-content" id="content-orders">
+            <h3 style="margin-bottom: 20px; font-size: 16px;">Your Orders</h3>
+            <p style="font-size: 13px; color: #333;">You haven't placed any orders yet</p>
+        </div>
+
+        <div class="tab-content" id="content-profile">
+            
+            <div id="profile-main-view">
+                <div class="section-title" style="margin-bottom: 20px;">MY PREFERENCES <i class='bx bx-right-arrow-alt'></i></div>
+                <input type="text" class="profile-input" placeholder="Birthday Month">
+                <input type="text" class="profile-input" placeholder="Birthday Day">
+                
+                <div style="margin-top: 20px;">
+                    <input type="text" class="profile-input" value="jeyashyamala13@gmail.com" readonly style="color: #666; background: #fafafa;">
+                    <input type="text" class="profile-input" placeholder="Name">
+                </div>
+
+                <div class="section-title clickable-trigger" id="address-trigger" style="margin-top: 30px; margin-bottom: 20px;">
+                    MY ADDRESSES <i class='bx bx-right-arrow-alt'></i>
+                </div>
+                
+                <div id="main-address-display" class="empty-box">You haven't added any shipping addresses yet</div>
+
+                <button class="sidebar-logout-btn" id="sidebar-logout-btn">LOG OUT</button>
+            </div>
+
+            <div id="profile-address-list-view" class="profile-sub-view">
+                <div class="back-header" id="back-to-profile"><i class='bx bx-chevron-left'></i> SHIPPING ADDRESSES</div>
+                <div id="list-address-display" class="empty-box">You haven't added any shipping addresses yet</div>
+                <button class="sidebar-logout-btn" id="add-new-address-btn">ADD SHIPPING ADDRESS</button>
+            </div>
+
+            <div id="profile-add-address-view" class="profile-sub-view">
+                <div class="back-header" id="back-to-list"><i class='bx bx-chevron-left'></i> ADD SHIPPING ADDRESS</div>
+                <div class="form-row">
+                    <input type="text" class="profile-input" id="addr-fname" placeholder="First Name">
+                    <input type="text" class="profile-input" id="addr-lname" placeholder="Last Name">
+                </div>
+                <input type="text" class="profile-input" placeholder="Company">
+                <input type="text" class="profile-input" id="addr-street" placeholder="Address">
+                <input type="text" class="profile-input" placeholder="Apartment, suite, etc.">
+                <div class="form-row">
+                    <input type="text" class="profile-input" id="addr-city" placeholder="City">
+                    <input type="text" class="profile-input" id="addr-zip" placeholder="ZIP Code">
+                </div>
+                <select class="profile-input" style="color: #666;">
+                    <option>Select Country</option>
+                    <option>India</option>
+                    <option>USA</option>
+                </select>
+                <input type="text" class="profile-input" placeholder="Phone">
+                
+                <div class="checkbox-row">
+                    <input type="checkbox" id="default-address" checked>
+                    <label for="default-address">Set as default address</label>
+                </div>
+
+                <button class="sidebar-logout-btn" id="save-address-btn" style="background: #000; color: #fff;">SAVE ADDRESS</button>
+            </div>
+
+        </div>
+
+        <div class="tab-content" id="content-favorites">
+            <div class="back-header" id="back-from-favorites"><i class='bx bx-chevron-left'></i> FAVORITES</div>
+            <div style="margin-top: 20px;">
+                <div style="font-size: 13px; color: #333; margin-bottom: 10px;">Collections</div>
+                <div class="empty-box">No collections</div>
+            </div>
+            <div style="margin-top: 30px;">
+                <div style="font-size: 13px; color: #333; margin-bottom: 10px;">All Favorites</div>
+                <div class="empty-box">No favorited products</div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="sidebar-nav">
+        <button class="sidebar-nav-btn active" data-target="content-for-you">FOR YOU</button>
+        <button class="sidebar-nav-btn" data-target="content-orders">ORDERS</button>
+        <button class="sidebar-nav-btn" data-target="content-profile">PROFILE</button>
+    </div>
+</div>
+
+<div class="cart-overlay" id="cart-overlay"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+        <span>Your Bag</span>
+        <i class='bx bx-x close-cart' id="close-cart"></i>
+    </div>
+    
+    <div class="cart-content">
+    
+    <div id="cart-empty-state">
+        <div class="cart-empty-msg">
+            Your bag is empty.<br>Explore our popular categories!
+        </div>
+        <div class="cart-categories">
+            <button class="cart-cat-btn">Shop All Makeup</button>
+            <button class="cart-cat-btn">Shop All Skincare</button>
+            <button class="cart-cat-btn">Shop All Hair</button>
+            <button class="cart-cat-btn">Shop All Fragrance</button>
+        </div>
+    </div>
+
+    <div id="cart-filled-state" style="display: none;">
+        <div class="cart-promo-banner">Account holders unlock free standard shipping on all U.S. orders.</div>
+        <div class="cart-gift-banner">
+            <img src="https://via.placeholder.com/40x30/333/fff?text=Gift" alt="Gift">
+            <span>You're <strong>Rs. 4,616.54 INR</strong> away from free gifts.</span>
+        </div>
+        
+        <div id="cart-items-list" class="cart-items-list">
+            </div>
+
+        <div class="cart-totals">
+            <div class="estimated-total">
+                <span>Estimated Total</span>
+                <span id="cart-subtotal-price">Rs. 0 INR</span>
+            </div>
+            <p class="taxes-msg">Taxes and shipping are calculated at checkout.</p>
+            <button class="checkout-btn" onclick="window.location.href='checkout.html'">CHECKOUT</button>
+            <p style="font-size: 9px; text-align: center; color: #666; margin-top: 10px;">Promo codes are entered at checkout.</p>
+        </div>
+    </div>
+
+    <div class="handpicked-section">
+        <div class="handpicked-title">HANDPICKED FOR YOU <i class='bx bx-right-arrow-alt'></i></div>
+        <div class="handpicked-items">
+            <div class="handpicked-item">
+                <img src="images/Gloss Bomb Stix High-Shine Gloss Stick.webp" alt="">
+                <div class="handpicked-item-title">Gloss Bomb Stix High-Shine Gloss Stick</div>
+                <div style="font-size: 11px; margin-bottom: 5px;">★★★★☆</div>
+                <div class="handpicked-item-price">RS. 3,400 INR</div>
+            </div>
+            <div class="handpicked-item">
+                <img src="images/Trace'd Out Longwear Pencil Lip Liner.webp" alt="">
+                <div class="handpicked-item-title">Trace'd Out Longwear Pencil Lip Liner</div>
+                <div style="font-size: 11px; margin-bottom: 5px;">★★★★★</div>
+                <div class="handpicked-item-price">RS. 2,900 INR</div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+
+<section class="fb-shop-wrapper">
+    <header class="fb-shop-header">
+        <h1>SHOP ALL</h1>
+        <p>124 PRODUCTS</p>
+    </header>
+
+    <div class="fb-shop-layout">
+        <aside class="fb-shop-sidebar">
+            <div class="fb-shop-filter-group">
+                <h3 class="fb-shop-filter-title">CATEGORY</h3>
+                <ul class="fb-shop-filter-list">
+                    <li><label><input type="checkbox"> MAKEUP</label></li>
+                    <li><label><input type="checkbox"> SKINCARE</label></li>
+                    <li><label><input type="checkbox"> FRAGRANCE</label></li>
+                    <li><label><input type="checkbox"> TOOLS</label></li>
+                </ul>
+            </div>
+
+            <div class="fb-shop-filter-group">
+                <h3 class="fb-shop-filter-title">SORT BY</h3>
+                <select class="fb-shop-sort-select">
+                    <option>BESTSELLERS</option>
+                    <option>NEWEST</option>
+                    <option>PRICE: LOW TO HIGH</option>
+                    <option>PRICE: HIGH TO LOW</option>
+                </select>
+            </div>
+        </aside>
+
+        <main class="fb-shop-grid">
+
+    <div class="fb-shop-card" data-product-id="101" data-category="makeup" data-price="3200">
+        <div class="fb-shop-media">
+            <span class="fb-shop-badge">BESTSELLER</span>
+            <button class="fb-shop-wishlist-btn"><i class='bx bx-heart'></i></button>
+            <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=400&q=80" alt="Foundation" class="fb-shop-img-primary">
+            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=400&q=80" alt="Texture" class="fb-shop-img-secondary">
+            <button class="fb-shop-quick-btn">QUICK SHOP</button>
+        </div>
+        <div class="fb-shop-details">
+            <span class="fb-shop-shades">25 SHADES</span>
+            <h4 class="fb-shop-name">EAZE DROP SKIN TINT</h4>
+            <p class="fb-shop-price">RS. 3,200 INR</p>
+        </div>
+    </div>
+
+    <div class="fb-shop-card" data-product-id="102" data-category="makeup" data-price="2600">
+        <div class="fb-shop-media">
+            <span class="fb-shop-badge">NEW</span>
+            <button class="fb-shop-wishlist-btn"><i class='bx bx-heart'></i></button>
+            <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=400&q=80" alt="Gloss" class="fb-shop-img-primary">
+            <img src="https://cdn.tirabeauty.com/v2/billowing-snowflake-434234/tira-p/wrkr/products/pictures/item/free/resize-w:1080/1179541/tJ8OQmEvPJN-1179541_3.jpg" alt="Model" class="fb-shop-img-secondary">
+            <button class="fb-shop-quick-btn">QUICK SHOP</button>
+        </div>
+        <div class="fb-shop-details">
+            <span class="fb-shop-shades">10 SHADES</span>
+            <h4 class="fb-shop-name">GLOSS BOMB STIX</h4>
+            <p class="fb-shop-price">RS. 2,600 INR</p>
+        </div>
+    </div>
+
+    <div class="fb-shop-card" data-product-id="103" data-category="skincare" data-price="2800">
+        <div class="fb-shop-media">
+            <span class="fb-shop-badge">AWARD WINNER</span>
+            <button class="fb-shop-wishlist-btn"><i class='bx bx-heart'></i></button>
+            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=400&q=80" alt="Serum" class="fb-shop-img-primary">
+            <img src="https://cdn.tirabeauty.com/v2/billowing-snowflake-434234/tira-p/wrkr/products/pictures/item/free/resize-w:2200/1177564/m5S9nKAcAl-1177564_4.jpg" alt="Texture" class="fb-shop-img-secondary">
+            <button class="fb-shop-quick-btn">QUICK SHOP</button>
+        </div>
+        <div class="fb-shop-details">
+            <span class="fb-shop-shades">ALL SKIN TYPES</span>
+            <h4 class="fb-shop-name">FAT WATER TONER SERUM</h4>
+            <p class="fb-shop-price">RS. 2,800 INR</p>
+        </div>
+    </div>
+
+    <div class="fb-shop-card" data-product-id="104" data-category="skincare" data-price="3500">
+        <div class="fb-shop-media">
+            <button class="fb-shop-wishlist-btn"><i class='bx bx-heart'></i></button>
+            <img src="https://cdn.tirabeauty.com/v2/billowing-snowflake-434234/tira-p/wrkr/products/pictures/item/free/resize-w:2200/1177568/JIMLiWj_KLx-1177568_1.jpg" alt="Moisturizer" class="fb-shop-img-primary">
+            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=400&q=80" alt="Model" class="fb-shop-img-secondary">
+            <button class="fb-shop-quick-btn">QUICK SHOP</button>
+        </div>
+        <div class="fb-shop-details">
+            <span class="fb-shop-shades">SPF 30</span>
+            <h4 class="fb-shop-name">HYDRA VIZOR MOISTURIZER</h4>
+            <p class="fb-shop-price">RS. 3,500 INR</p>
+        </div>
+    </div>
+
+    <div class="fb-shop-card" data-product-id="105" data-category="fragrance" data-price="6500">
+        <div class="fb-shop-media">
+            <span class="fb-shop-badge">EXCLUSIVE</span>
+            <button class="fb-shop-wishlist-btn"><i class='bx bx-heart'></i></button>
+            <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=400&q=80" alt="Perfume" class="fb-shop-img-primary">
+            <img src="https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=400&q=80" alt="Bottle" class="fb-shop-img-secondary">
+            <button class="fb-shop-quick-btn">QUICK SHOP</button>
+        </div>
+        <div class="fb-shop-details">
+            <span class="fb-shop-shades">75 ML</span>
+            <h4 class="fb-shop-name">SHYA EAU DE PARFUM</h4>
+            <p class="fb-shop-price">RS. 6,500 INR</p>
+        </div>
+    </div>
+
+    <div class="fb-shop-card" data-product-id="106" data-category="fragrance" data-price="1800">
+        <div class="fb-shop-media">
+            <button class="fb-shop-wishlist-btn"><i class='bx bx-heart'></i></button>
+            <img src="https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=400&q=80" alt="Mist" class="fb-shop-img-primary">
+            <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=400&q=80" alt="Model" class="fb-shop-img-secondary">
+            <button class="fb-shop-quick-btn">QUICK SHOP</button>
+        </div>
+        <div class="fb-shop-details">
+            <span class="fb-shop-shades">TRAVEL SIZE</span>
+            <h4 class="fb-shop-name">GLOW TRAVEL MIST</h4>
+            <p class="fb-shop-price">RS. 1,800 INR</p>
+        </div>
+    </div>
+
+    <div class="fb-shop-card" data-product-id="107" data-category="tools" data-price="1200">
+        <div class="fb-shop-media">
+            <button class="fb-shop-wishlist-btn"><i class='bx bx-heart'></i></button>
+            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=400&q=80" alt="Brush" class="fb-shop-img-primary">
+            <img src="https://cdn.tirabeauty.com/v2/billowing-snowflake-434234/tira-p/wrkr/products/pictures/item/free/resize-w:2200/1179536/K3YnQeLtF-1179536_1.jpg" alt="Detail" class="fb-shop-img-secondary">
+            <button class="fb-shop-quick-btn">QUICK SHOP</button>
+        </div>
+        <div class="fb-shop-details">
+            <span class="fb-shop-shades">SYNTHETIC BRISTLES</span>
+            <h4 class="fb-shop-name">FULL-BODIED FOUNDATION BRUSH</h4>
+            <p class="fb-shop-price">RS. 1,200 INR</p>
+        </div>
+    </div>
+
+    <div class="fb-shop-card" data-product-id="108" data-category="tools" data-price="800">
+        <div class="fb-shop-media">
+            <span class="fb-shop-badge">SALE</span>
+            <button class="fb-shop-wishlist-btn"><i class='bx bx-heart'></i></button>
+            <img src="https://cdn.tirabeauty.com/v2/billowing-snowflake-434234/tira-p/wrkr/products/pictures/item/free/resize-w:1080/1159654/oeDG7TWn9K-1159654_1.jpg" alt="Sponge" class="fb-shop-img-primary">
+            <img src="https://cdn.tirabeauty.com/v2/billowing-snowflake-434234/tira-p/wrkr/products/pictures/item/free/resize-w:1080/1159654/RnZVOz33uY-1159654_2.jpg" alt="Detail" class="fb-shop-img-secondary">
+            <button class="fb-shop-quick-btn">QUICK SHOP</button>
+        </div>
+        <div class="fb-shop-details">
+            <span class="fb-shop-shades">LATEX FREE</span>
+            <h4 class="fb-shop-name">PRECISION MAKEUP SPONGE</h4>
+            <p class="fb-shop-price">RS. 800 INR</p>
+        </div>
+    </div>
+
+</main>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div class="footer-top">
+        
+        <div class="footer-newsletter">
+            <h3>STAY POSTED + UNLOCK EXCLUSIVE OFFERS</h3>
+            <p class="sub-text">Keep up with all things Shya Beauty + save on your next $35+ order.</p>
+            <div class="input-group">
+                <input type="text" placeholder="Phone">
+                <i class='bx bx-right-arrow-alt'></i>
+            </div>
+            <div class="input-group">
+                <input type="email" placeholder="Email">
+                <i class='bx bx-right-arrow-alt'></i>
+            </div>
+            <p class="terms-text">By subscribing to Shya Beauty, you agree to our <u>Terms of Use</u> and acknowledge our <u>Privacy Policy</u> and consent to receive a varying number of marketing messages via email and text. Consent is not a condition of any purchase. Message and data rates may apply. Reply HELP for help or STOP to opt out.</p>
+            <div class="footer-logo">SHYA BEAUTY</div>
+        </div>
+
+        <div class="footer-links-area">
+            <div class="footer-col">
+                <h4>CUSTOMER SERVICE</h4>
+                <p class="small-text">Operating hours are from 9am-9pm EST<br>Monday-Friday and 9am-6pm EST<br>Saturday. Reach out today!</p>
+                <p class="small-text" style="color:#fff;">customerservice@shyabeauty.com<br>1-855-440-7474</p>
+                <ul>
+                    <li><a href="#">Order Status</a></li>
+                    <li><a href="#">Shipping Information</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Help & FAQs</a></li>
+                    <li><a href="#">My Account</a></li>
+                    <li><a href="#">Gift Card Balance</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>ABOUT</h4>
+                <p class="small-text">Shya was inspired to create the world of Shya Beauty brands after years of partnering with the best of the best in the beauty industry—and still seeing a void for products that performed across all skin tones, types and hair textures.</p>
+                <ul>
+                    <li><a href="#">About the Brands</a></li>
+                    <li><a href="#">Clara Lionel Foundation</a></li>
+                    <li><a href="#">Student Discounts</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-image-col">
+                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&q=80&w=400&h=400" alt="Shya Beauty Model">
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="social-icons">
+            <i class='bx bxl-tiktok'></i>
+            <i class='bx bxl-instagram'></i>
+            <i class='bx bxl-facebook-circle'></i>
+            <i class='bx bxl-twitter'></i>
+            <i class='bx bxl-youtube'></i>
+        </div>
+        <div class="legal-links">
+            <div class="country-select">
+                <img src="https://flagcdn.com/w20/in.png" alt="India" width="16"> India | English
+            </div>
+            <a href="#">Privacy</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Refund Policy</a>
+            <a href="#">CA Supply Chain Act</a>
+            <a href="#">Accessibility</a>
+            <a href="#">Do Not Sell or Share My Personal Information</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+// ==========================================
+// 1. PRODUCT DATA (Andha andha page-ku yetha mathiri mathikonga)
+// ==========================================
+const products = [
+    { id: "101", name: "Pro Filt'r Foundation", price: 3200, img: "https://via.placeholder.com/150x150/e0dada/000?text=Foundation" },
+    { id: "102", name: "Gloss Bomb Stix", price: 3400, img: "https://via.placeholder.com/150x150/d4cfc9/000?text=Gloss" },
+    { id: "103", name: "Trace'd Out Pencil Lip Liner", price: 2900, img: "https://via.placeholder.com/150x150/e0dada/000?text=Liner" }
+];
+
+// ==========================================
+// 2. GLOBAL STATE (Cart & Favorites)
+// ==========================================
+// LocalStorage-la irundhu cart items edukkurom
+let cart = JSON.parse(localStorage.getItem('shya_cart')) || []; 
+let favoritesList = [];
+
+// ==========================================
+// 3. CART LOGIC (Add, Remove, Update UI)
+// ==========================================
+window.addToBag = function(id, name, price, img) {
+    const existingItem = cart.find(item => item.id === String(id));
+    if (existingItem) {
+        existingItem.qty += 1;
+    } else {
+        cart.push({ id: String(id), name, price: parseInt(price), img, qty: 1 });
+    }
+    updateCartUI();
+
+    // Search window close panni Cart-a open panrathu
+    const searchOverlay = document.getElementById('search-overlay');
+    if(searchOverlay) searchOverlay.classList.remove('active');
+    
+    document.getElementById('cart-sidebar').classList.add('active');
+    document.getElementById('cart-overlay').style.display = 'block';
+};
+
+window.updateQty = function(index, change) {
+    cart[index].qty += change;
+    if (cart[index].qty <= 0) {
+        cart.splice(index, 1); 
+    }
+    updateCartUI();
+};
+
+window.removeItem = function(index) {
+    cart.splice(index, 1);
+    updateCartUI();
+};
+
+function updateCartUI() {
+    const emptyState = document.getElementById('cart-empty-state');
+    const filledState = document.getElementById('cart-filled-state');
+    const itemsList = document.getElementById('cart-items-list');
+    const subtotalEl = document.getElementById('cart-subtotal-price');
+    const cartBadge = document.querySelector('.cart-icon span');
+    const cartBagTitle = document.querySelector('.cart-header span');
+
+    let totalQty = 0; 
+    let totalPrice = 0; 
+    let html = '';
+
+    // Cart-a LocalStorage-la save pandrom (Checkout page-ku use aagum)
+    localStorage.setItem('shya_cart', JSON.stringify(cart));
+
+    if (cart.length === 0) {
+        if(emptyState) emptyState.style.display = 'block';
+        if(filledState) filledState.style.display = 'none';
+        if(cartBadge) cartBadge.innerText = '0';
+        if(cartBagTitle) cartBagTitle.innerText = 'Your Bag';
+    } else {
+        if(emptyState) emptyState.style.display = 'none';
+        if(filledState) filledState.style.display = 'block';
+
+        cart.forEach((item, index) => {
+            totalQty += item.qty;
+            totalPrice += item.price * item.qty;
+
+            html += `
+                <div class="cart-item">
+                    <img src="${item.img}" alt="${item.name}">
+                    <div class="cart-item-details">
+                        <div>
+                            <div class="cart-item-title">${item.name}</div>
+                            <div style="font-size: 11px; color: #666; margin-top:3px;">Standard</div>
+                            <div class="cart-item-price">Rs. ${item.price.toLocaleString('en-IN')} INR</div>
+                        </div>
+                        <div class="cart-item-actions">
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="updateQty(${index}, -1)">-</button>
+                                <div class="qty-val">${item.qty}</div>
+                                <button class="qty-btn" onclick="updateQty(${index}, 1)">+</button>
+                            </div>
+                            <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        if(itemsList) itemsList.innerHTML = html;
+        if(subtotalEl) subtotalEl.innerText = `Rs. ${totalPrice.toLocaleString('en-IN')} INR`;
+        if(cartBadge) cartBadge.innerText = totalQty;
+        if(cartBagTitle) cartBagTitle.innerText = `Your Bag (${totalQty})`;
+    }
+}
+
+// ==========================================
+// 4. SEARCH FUNCTIONALITY
+// ==========================================
+window.filterProducts = function() {
+    const input = document.getElementById('search-input').value.toUpperCase();
+    const resultsContainer = document.getElementById('search-results');
+    resultsContainer.innerHTML = '';
+    if (input === "") return; 
+
+    const filtered = products.filter(item => item.name.toUpperCase().includes(input));
+    
+    filtered.forEach(product => {
+        const div = document.createElement('div');
+        div.className = 'product-item';
+        div.style.display = 'flex';
+        div.style.flexDirection = 'column';
+        div.style.justifyContent = 'space-between';
+        
+        div.innerHTML = `
+            <div>
+                <img src="${product.img}" style="width:100%; height:120px; object-fit:cover; margin-bottom:10px; background:#eee;">
+                <p style="font-size:12px; font-weight:bold; margin-bottom:5px; line-height:1.4;">${product.name}</p>
+                <span style="display:block; margin-bottom:15px; font-size:12px;">Rs. ${product.price.toLocaleString('en-IN')} INR</span>
+            </div>
+            <button class="add-to-bag-btn search-add-btn" style="width:100%; padding:10px; border:1px solid #000; cursor:pointer; font-weight:bold;">ADD TO BAG</button>
+        `;
+        
+        const btn = div.querySelector('.search-add-btn');
+        btn.addEventListener('click', () => {
+            addToBag(product.id, product.name, product.price, product.img);
+        });
+
+        resultsContainer.appendChild(div);
+    });
+};
+
+// ==========================================
+// 5. ALL EVENT LISTENERS & UI LOGIC
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // Initialize UI on load
+    updateCartUI();
+
+    // --- Navbar & Mobile Menu ---
+    const navbar = document.querySelector('.navbar');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const navMenu = document.querySelector('.nav-menu');
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            navbar.style.paddingTop = '5px';
+        } else {
+            navbar.style.boxShadow = 'none';
+            navbar.style.paddingTop = '0px';
+        }
+    });
+
+    if(mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            if(navMenu.classList.contains('active')) {
+                mobileMenuBtn.classList.replace('bx-menu', 'bx-x');
+            } else {
+                mobileMenuBtn.classList.replace('bx-x', 'bx-menu');
+            }
+        });
+    }
+
+    // --- Search Modal ---
+    const searchTrigger = document.getElementById('search-trigger');
+    const searchOverlay = document.getElementById('search-overlay');
+    const closeSearch = document.getElementById('close-search');
+    const searchInput = document.getElementById('search-input');
+
+    if(searchTrigger) {
+        searchTrigger.addEventListener('click', () => {
+            searchOverlay.classList.add('active');
+            searchInput.focus();
+        });
+    }
+
+    if(closeSearch) {
+        closeSearch.addEventListener('click', () => {
+            searchOverlay.classList.remove('active');
+            searchInput.value = ''; 
+            document.getElementById('search-results').innerHTML = ''; 
+        });
+    }
+
+    // --- User Login Modal ---
+    const userTrigger = document.getElementById('user-trigger');
+    const userDisplay = document.getElementById('user-display');
+    const loginModal = document.getElementById('login-modal');
+    const closeLoginBtn = document.querySelector('.close-modal');
+    const loginSubmit = document.getElementById('login-submit');
+    const signupSubmit = document.getElementById('signup-submit');
+    const usernameInput = document.getElementById('username');
+    const regUsernameInput = document.getElementById('reg-username');
+    const userSidebar = document.getElementById('user-sidebar');
+    const sidebarOverlay = document.getElementById('sidebar-overlay');
+
+    let isLoggedIn = false; 
+
+    if(userTrigger) {
+        userTrigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            if(isLoggedIn) {
+                userSidebar.classList.add('active');
+                sidebarOverlay.style.display = 'block';
+            } else {
+                loginModal.style.display = 'flex';
+            }
+        });
+    }
+
+    if(loginSubmit) {
+        loginSubmit.addEventListener('click', () => {
+            const name = usernameInput.value || "Customer";
+            loginModal.style.display = 'none';
+            isLoggedIn = true;
+            userDisplay.innerText = `HI, ${name.toUpperCase()}`;
+            userDisplay.style.display = 'inline-block';
+        });
+    }
+
+    if(signupSubmit) {
+        signupSubmit.addEventListener('click', () => {
+            const name = regUsernameInput.value || "New User";
+            loginModal.style.display = 'none';
+            isLoggedIn = true;
+            userDisplay.innerText = `HI, ${name.toUpperCase()}`;
+            userDisplay.style.display = 'inline-block';
+        });
+    }
+
+    if(closeLoginBtn) {
+        closeLoginBtn.addEventListener('click', () => loginModal.style.display = 'none');
+    }
+
+    // Login Modal Tabs
+    const tabLogin = document.getElementById('tab-login');
+    const tabSignup = document.getElementById('tab-signup');
+    const formLogin = document.getElementById('form-login');
+    const formSignup = document.getElementById('form-signup');
+
+    if(tabSignup && tabLogin) {
+        tabSignup.addEventListener('click', () => {
+            tabSignup.classList.add('active');
+            tabLogin.classList.remove('active');
+            formSignup.style.display = 'block'; 
+            formLogin.style.display = 'none';   
+        });
+
+        tabLogin.addEventListener('click', () => {
+            tabLogin.classList.add('active');
+            tabSignup.classList.remove('active');
+            formLogin.style.display = 'block';  
+            formSignup.style.display = 'none';  
+        });
+    }
+
+    // --- User Sidebar (Address Book & Navigation) ---
+    const closeSidebar = document.getElementById('close-sidebar');
+    const sidebarNavBtns = document.querySelectorAll('.sidebar-nav-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+    const sidebarLogoutBtn = document.getElementById('sidebar-logout-btn');
+
+    const closeSidebarFunc = () => {
+        userSidebar.classList.remove('active');
+        sidebarOverlay.style.display = 'none';
+    };
+
+    if(closeSidebar) closeSidebar.addEventListener('click', closeSidebarFunc);
+    if(sidebarOverlay) sidebarOverlay.addEventListener('click', closeSidebarFunc);
+
+    sidebarNavBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            sidebarNavBtns.forEach(b => b.classList.remove('active'));
+            tabContents.forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(btn.getAttribute('data-target')).classList.add('active');
+        });
+    });
+
+    if(sidebarLogoutBtn) {
+        sidebarLogoutBtn.addEventListener('click', () => {
+            closeSidebarFunc();
+            isLoggedIn = false;
+            userDisplay.style.display = 'none';
+            usernameInput.value = '';
+        });
+    }
+
+    // Address Book Triggers
+    const profileMainView = document.getElementById('profile-main-view');
+    const profileAddressListView = document.getElementById('profile-address-list-view');
+    const profileAddAddressView = document.getElementById('profile-add-address-view');
+    const mainAddressDisplay = document.getElementById('main-address-display');
+    const listAddressDisplay = document.getElementById('list-address-display');
+
+    if(document.getElementById('address-trigger')) {
+        document.getElementById('address-trigger').addEventListener('click', () => {
+            profileMainView.style.display = 'none';
+            profileAddressListView.style.display = 'block';
+        });
+    }
+    if(document.getElementById('back-to-profile')) {
+        document.getElementById('back-to-profile').addEventListener('click', () => {
+            profileAddressListView.style.display = 'none';
+            profileMainView.style.display = 'block';
+        });
+    }
+    if(document.getElementById('add-new-address-btn')) {
+        document.getElementById('add-new-address-btn').addEventListener('click', () => {
+            profileAddressListView.style.display = 'none';
+            profileAddAddressView.style.display = 'block';
+        });
+    }
+    if(document.getElementById('back-to-list')) {
+        document.getElementById('back-to-list').addEventListener('click', () => {
+            profileAddAddressView.style.display = 'none';
+            profileAddressListView.style.display = 'block';
+        });
+    }
+    if(document.getElementById('save-address-btn')) {
+        document.getElementById('save-address-btn').addEventListener('click', () => {
+            const fname = document.getElementById('addr-fname').value || 'Customer';
+            const lname = document.getElementById('addr-lname').value || 'Name';
+            const street = document.getElementById('addr-street').value || '123 Main Street';
+            const city = document.getElementById('addr-city').value || 'Chennai';
+            const zip = document.getElementById('addr-zip').value || '600001';
+
+            const savedAddressHTML = `<div class="saved-address-card"><strong>${fname} ${lname}</strong><br>${street}<br>${city}, ${zip}<br>India</div>`;
+            mainAddressDisplay.className = ''; mainAddressDisplay.innerHTML = savedAddressHTML;
+            listAddressDisplay.className = ''; listAddressDisplay.innerHTML = savedAddressHTML;
+
+            profileAddAddressView.style.display = 'none';
+            profileAddressListView.style.display = 'block';
+        });
+    }
+
+    // --- Cart Sidebar ---
+    const cartSidebar = document.getElementById('cart-sidebar');
+    const cartOverlay = document.getElementById('cart-overlay');
+    const cartTrigger = document.getElementById('cart-trigger');
+    const closeCart = document.getElementById('close-cart');
+
+    const closeCartFunc = () => {
+        cartSidebar.classList.remove('active');
+        cartOverlay.style.display = 'none';
+    };
+
+    if(cartTrigger) {
+        cartTrigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            cartSidebar.classList.add('active');
+            cartOverlay.style.display = 'block';
+        });
+    }
+    if(closeCart) closeCart.addEventListener('click', closeCartFunc);
+    if(cartOverlay) cartOverlay.addEventListener('click', closeCartFunc);
+
+    // Go to checkout page button
+    const checkoutBtn = document.querySelector('.checkout-btn');
+    if(checkoutBtn) {
+        checkoutBtn.addEventListener('click', () => {
+            window.location.href = 'checkout.html';
+        });
+    }
+
+    // --- Product Filters & Sorting (Sidebar) ---
+    const categoryCheckboxes = document.querySelectorAll('.fb-shop-filter-list input[type="checkbox"]');
+    const sortSelect = document.querySelector('.fb-shop-sort-select');
+    const productGrid = document.querySelector('.fb-shop-grid');
+    let allCards = [];
+    
+    if(productGrid) {
+        allCards = Array.from(document.querySelectorAll('.fb-shop-card'));
+    }
+
+    function applyShopFilters() {
+        if(!productGrid) return;
+        const selectedCategories = Array.from(categoryCheckboxes)
+            .filter(cb => cb.checked)
+            .map(cb => cb.parentElement.innerText.trim().toLowerCase()); 
+
+        let visibleCards = allCards.filter(card => {
+            const cardCategory = card.getAttribute('data-category');
+            if(!cardCategory) return true; // Safety check
+            if (selectedCategories.length === 0) return true; 
+            return selectedCategories.includes(cardCategory.toLowerCase());
+        });
+
+        if(sortSelect) {
+            const sortValue = sortSelect.value.toUpperCase();
+            visibleCards.sort((a, b) => {
+                const priceA = parseInt(a.getAttribute('data-price')) || 0;
+                const priceB = parseInt(b.getAttribute('data-price')) || 0;
+
+                if (sortValue === "PRICE: LOW TO HIGH") return priceA - priceB;
+                if (sortValue === "PRICE: HIGH TO LOW") return priceB - priceA;
+                return 0; 
+            });
+        }
+
+        productGrid.innerHTML = '';
+        visibleCards.forEach(card => {
+            productGrid.appendChild(card);
+        });
+    }
+
+    if(categoryCheckboxes.length > 0) {
+        categoryCheckboxes.forEach(cb => cb.addEventListener('change', applyShopFilters));
+    }
+    if (sortSelect) {
+        sortSelect.addEventListener('change', applyShopFilters);
+    }
+
+    // --- Quick Shop Button Logic ---
+    // Handle dynamically filtered elements by delegating from document
+    document.addEventListener('click', function(e) {
+        if(e.target && e.target.classList.contains('fb-shop-quick-btn')) {
+            e.stopPropagation(); 
+            const card = e.target.closest('.fb-shop-card');
+            const id = card.getAttribute('data-product-id');
+            const name = card.querySelector('.fb-shop-name').innerText;
+            const img = card.querySelector('.fb-shop-img-primary').src;
+            
+            // Getting clean price from data attribute
+            let price = parseInt(card.getAttribute('data-price'));
+            
+            // Fallback if data-price is missing
+            if(!price) {
+                const priceText = card.querySelector('.fb-shop-price').innerText;
+                price = parseInt(priceText.replace(/[^0-9]/g, ''));
+            }
+
+            addToBag(id, name, price, img);
+        }
+    });
+
+    // --- Wishlist / Heart Logic ---
+    const contentFavorites = document.getElementById('content-favorites');
+    const favTrigger = document.getElementById('favorites-trigger');
+    const backFromFav = document.getElementById('back-from-favorites');
+
+    if(favTrigger) {
+        favTrigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            userSidebar.classList.add('active');
+            sidebarOverlay.style.display = 'block';
+            
+            sidebarNavBtns.forEach(b => b.classList.remove('active'));
+            tabContents.forEach(c => c.classList.remove('active'));
+            if(contentFavorites) contentFavorites.classList.add('active');
+        });
+    }
+
+    if(backFromFav) {
+        backFromFav.addEventListener('click', () => {
+            tabContents.forEach(c => c.classList.remove('active'));
+            document.getElementById('content-for-you').classList.add('active');
+            sidebarNavBtns.forEach(b => b.classList.remove('active'));
+            document.querySelector('[data-target="content-for-you"]').classList.add('active');
+        });
+    }
+
+    // Handle Wishlist Heart Clicks (Delegated)
+    document.addEventListener('click', function(e) {
+        const btn = e.target.closest('.fb-shop-wishlist-btn');
+        if(btn) {
+            e.stopPropagation(); 
+            const card = btn.closest('.fb-shop-card');
+            const id = card.getAttribute('data-product-id');
+            const name = card.querySelector('.fb-shop-name').innerText;
+            const img = card.querySelector('.fb-shop-img-primary').src;
+            const icon = btn.querySelector('i');
+
+            const index = favoritesList.findIndex(item => item.id === id);
+
+            if (index === -1) {
+                favoritesList.push({ id, name, img });
+                icon.classList.replace('bx-heart', 'bxs-heart');
+                icon.style.color = '#d80000';
+            } else {
+                favoritesList.splice(index, 1);
+                icon.classList.replace('bxs-heart', 'bx-heart');
+                icon.style.color = '#000';
+            }
+            updateFavoritesSidebar();
+        }
+    });
+
+    function updateFavoritesSidebar() {
+        if(!contentFavorites) return;
+        const allFavSection = contentFavorites.lastElementChild; 
+        const emptyBox = allFavSection.querySelector('.empty-box');
+        let favGrid = allFavSection.querySelector('.fav-dynamic-grid');
+        
+        if (!favGrid) {
+            favGrid = document.createElement('div');
+            favGrid.className = 'fav-dynamic-grid product-grid';
+            favGrid.style.flexWrap = 'wrap';
+            allFavSection.appendChild(favGrid);
+        }
+
+        if (favoritesList.length === 0) {
+            if(emptyBox) emptyBox.style.display = 'block';
+            favGrid.innerHTML = '';
+        } else {
+            if(emptyBox) emptyBox.style.display = 'none';
+            let html = '';
+            favoritesList.forEach(item => {
+                html += `
+                    <div class="product-card" style="width: 80px; height: auto; background: none;">
+                        <img src="${item.img}" style="width: 100%; height: 100px; object-fit: cover; background: #eee; border-radius: 4px;">
+                        <p style="font-size: 9px; font-weight: bold; margin-top: 5px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${item.name}</p>
+                    </div>
+                `;
+            });
+            favGrid.innerHTML = html;
+        }
+    }
+
+    // --- Product Card Click (Navigation) ---
+    document.addEventListener('click', function(e) {
+        // Find the closest card, BUT make sure we didn't click a button inside it
+        const card = e.target.closest('.fb-shop-card');
+        const isButton = e.target.closest('button');
+        
+        if(card && !isButton) {
+            const productId = card.getAttribute('data-product-id');
+            window.location.href = `product.html?id=${productId}`; 
+        }
+    });
+
+});
+</script>
+</body>
+</html>
